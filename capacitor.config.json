@@ -1,0 +1,6 @@
+{
+  "appId": "com.rudraksh.stampregister",
+  "appName": "Rudraksh Stamp Register",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
