@@ -516,6 +516,50 @@
         .pm-badge { display:inline-block; padding:2px 9px; border-radius:999px; font-size:11.5px; font-weight:700; background:#eef1ff; color:#27338f; border:1px solid #c7d0ff; }
         @media print { #tabCust, .cust-search, #regListView .muted-note { display:none !important; } }
     </style>
+
+    <!-- Phone-screen responsive layout: prevent clipped content on small Android screens -->
+    <style id="phone-responsive-layout">
+      html { width:100%; max-width:100%; overflow-x:hidden; -webkit-text-size-adjust:100%; }
+      body { width:100%; max-width:100%; overflow-x:hidden; }
+      img, video, canvas, svg { max-width:100%; }
+      .container, main, section, .card, .header-title { min-width:0; max-width:100%; }
+      input, select, textarea, button { max-width:100%; }
+      @media screen and (max-width:600px) {
+        body { padding-left:10px !important; padding-right:10px !important; }
+        .container { width:100% !important; max-width:100% !important; }
+        .header-title { padding-left:2px !important; padding-right:2px !important; }
+        .logo-image { width:100% !important; max-width: min(100%, 340px) !important; height:auto !important; }
+        .card { width:100%; min-width:0; padding:13px !important; margin-bottom:12px !important; }
+        .grid-2, .grid-3 { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:0 !important; }
+        .form-group, .stamp-item { min-width:0; width:100%; }
+        input:not([type=checkbox]):not([type=radio]), select, textarea { width:100% !important; min-width:0 !important; max-width:100% !important; }
+        .tabs { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; width:100%; gap:7px !important; }
+        .tab { min-width:0 !important; width:100%; white-space:normal !important; overflow-wrap:anywhere; padding:10px 5px !important; font-size:13px !important; line-height:1.25; }
+        .btn-group, .reg-bar, .cust-head, .sel-bar, .stock-add, .file-list { min-width:0; max-width:100%; flex-wrap:wrap !important; }
+        .btn-group .btn { flex:1 1 140px; min-width:0; white-space:normal; overflow-wrap:anywhere; }
+        .btn, .btn-print, .btn-reset { max-width:100%; white-space:normal !important; overflow-wrap:anywhere; }
+        .reg-bar select { width:100% !important; min-width:0 !important; }
+        .table-responsive { width:100%; max-width:100%; min-width:0; }
+        table { max-width:100%; }
+        td, th { overflow-wrap:anywhere; word-break:break-word; }
+        .stock-in, .stock-add input { width:100% !important; min-width:0 !important; }
+        #receiverDlg, #editDlg, #waDlg, #bkDlg { padding:8px !important; align-items:center; }
+        #receiverDlg .box, #editDlg .box, #waDlg .box, #bkDlg .box,
+        #receiverDlg > div, #editDlg > div { width:100% !important; max-width:100% !important; max-height:calc(100dvh - 16px) !important; overflow:auto !important; padding:14px !important; }
+        .cust-head .nm { font-size:17px; overflow-wrap:anywhere; }
+        .file-chip { max-width:calc(50% - 6px); }
+        .sel-bar { position:static !important; }
+      }
+      @media screen and (max-width:360px) {
+        body { padding-left:7px !important; padding-right:7px !important; }
+        .card { padding:10px !important; }
+        .tabs { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:5px !important; }
+        .tab { font-size:12px !important; padding:9px 3px !important; }
+        h2, h3 { overflow-wrap:anywhere; }
+        .btn-group .btn { flex-basis:100%; }
+      }
+    </style>
+
 </head>
 <body>
 <div id="splash" aria-label="Rudraksh Book Store"><div class="pad" id="splashPad"><img id="splashImg" alt="Rudraksh Book Store"><div class="stamper"><div class="stamper-in"><svg viewBox="0 0 1000 403" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:100%"><defs><linearGradient id="spW" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#d9a566"/><stop offset=".5" stop-color="#bd8248"/><stop offset="1" stop-color="#8d5a2b"/></linearGradient><linearGradient id="spEdge" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6b3f1c"/><stop offset="1" stop-color="#3f2410"/></linearGradient><radialGradient id="spKnob" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#4a4f5e"/><stop offset=".55" stop-color="#262a35"/><stop offset="1" stop-color="#12141b"/></radialGradient></defs><rect x="0" y="14" width="1000" height="389" rx="64" fill="url(#spEdge)"/><rect x="0" y="0" width="1000" height="389" rx="64" fill="url(#spW)"/><rect x="14" y="14" width="972" height="361" rx="52" fill="none" stroke="#f3d3a3" stroke-width="3" opacity=".55"/><rect x="40" y="40" width="920" height="309" rx="40" fill="none" stroke="#6b3f1c" stroke-width="2" opacity=".35"/><rect x="300" y="82" width="400" height="225" rx="112" fill="#000" opacity=".25" transform="translate(0,10)"/><rect x="300" y="72" width="400" height="225" rx="112" fill="url(#spKnob)"/><ellipse cx="420" cy="122" rx="86" ry="24" fill="#fff" opacity=".22"/></svg></div></div></div><div class="credit" id="splashCredit" aria-label="Created by Mahesh Vadher"></div><div class="skip">Tap to skip</div></div>
